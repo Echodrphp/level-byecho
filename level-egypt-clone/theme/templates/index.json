@@ -1,0 +1,190 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-slider",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "tag": "New Arrivals",
+            "title": "Step Up",
+            "subtitle": "The latest sneakers from Nike, Puma & Hugo Boss — only at Level Egypt.",
+            "cta_text": "Shop Sneakers",
+            "cta_url": "/collections/sneakers",
+            "cta2_text": "View All",
+            "cta2_url": "/collections/all"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "tag": "New Collection",
+            "title": "Carry Bold",
+            "subtitle": "Premium bags for every look — explore the Level Egypt collection.",
+            "cta_text": "Shop Bags",
+            "cta_url": "/collections/bags",
+            "cta2_text": "View All",
+            "cta2_url": "/collections/all"
+          }
+        },
+        "slide_3": {
+          "type": "slide",
+          "settings": {
+            "tag": "Summer Picks",
+            "title": "Chill Season",
+            "subtitle": "Comfortable slippers & sandals for every day.",
+            "cta_text": "Shop Slippers",
+            "cta_url": "/collections/sleeper",
+            "cta2_text": "View All",
+            "cta2_url": "/collections/all"
+          }
+        }
+      },
+      "block_order": ["slide_1", "slide_2", "slide_3"]
+    },
+    "info_ticker": {
+      "type": "info-ticker",
+      "blocks": {
+        "t1": { "type": "message", "settings": { "text": "International Brands", "icon": "★" } },
+        "t2": { "type": "message", "settings": { "text": "Free Shipping Anywhere in Egypt", "icon": "✦" } },
+        "t3": { "type": "message", "settings": { "text": "Delivered Within 3-5 Days", "icon": "⚡" } },
+        "t4": { "type": "message", "settings": { "text": "Cash on Delivery", "icon": "💰" } },
+        "t5": { "type": "message", "settings": { "text": "Authentic Products", "icon": "✓" } }
+      },
+      "block_order": ["t1", "t2", "t3", "t4", "t5"]
+    },
+    "categories": {
+      "type": "categories",
+      "blocks": {
+        "cat_1": { "type": "category", "settings": { "title": "Men", "url": "/collections/man" } },
+        "cat_2": { "type": "category", "settings": { "title": "Women", "url": "/collections/woman" } },
+        "cat_3": { "type": "category", "settings": { "title": "Kids", "url": "/collections/kids" } },
+        "cat_4": { "type": "category", "settings": { "title": "Bags", "url": "/collections/bags" } },
+        "cat_5": { "type": "category", "settings": { "title": "Crocs", "url": "/collections/crocs-mirror-original-men-and-women-and-kids" } }
+      },
+      "block_order": ["cat_1", "cat_2", "cat_3", "cat_4", "cat_5"]
+    },
+    "new_arrivals": {
+      "type": "featured-collection",
+      "blocks": {
+        "men": { "type": "tab", "settings": { "tab_label": "Men", "collection": "new-arrivals-man-2025" } },
+        "women": { "type": "tab", "settings": { "tab_label": "Women", "collection": "new-arrivals-woman-2025" } },
+        "kids": { "type": "tab", "settings": { "tab_label": "Kids", "collection": "new-arrivals-kids" } }
+      },
+      "block_order": ["men", "women", "kids"],
+      "settings": {
+        "section_id": "new-arrivals",
+        "title": "New Arrivals",
+        "description": "Fresh picks for quick style updates.",
+        "products_count": 8,
+        "view_all_url": "/collections/new-arrivals-2025"
+      }
+    },
+    "best_sellers": {
+      "type": "featured-collection",
+      "blocks": {
+        "men": { "type": "tab", "settings": { "tab_label": "Men", "collection": "top-sellers-man" } },
+        "women": { "type": "tab", "settings": { "tab_label": "Women", "collection": "top-sellers-woman" } },
+        "kids": { "type": "tab", "settings": { "tab_label": "Kids", "collection": "top-sellers-kids" } }
+      },
+      "block_order": ["men", "women", "kids"],
+      "settings": {
+        "section_id": "best-sellers",
+        "title": "Best Sellers",
+        "description": "Most-loved products chosen by customers.",
+        "products_count": 8,
+        "view_all_url": "/collections/top-sellers-man"
+      }
+    },
+    "deals": {
+      "type": "deals",
+      "settings": {
+        "eyebrow": "LIMITED TIME",
+        "title": "Today's Deals",
+        "description": "Grab them before they're gone.",
+        "show_countdown": true,
+        "countdown_end": "2026-12-31T23:59:59",
+        "products_count": 8
+      }
+    },
+    "shoes": {
+      "type": "featured-collection",
+      "blocks": {
+        "men": { "type": "tab", "settings": { "tab_label": "Men", "collection": "shoes" } },
+        "women": { "type": "tab", "settings": { "tab_label": "Women", "collection": "shoes-woman" } }
+      },
+      "block_order": ["men", "women"],
+      "settings": {
+        "section_id": "shoes",
+        "title": "Shoes",
+        "description": "Easy everyday shoes built for comfort.",
+        "products_count": 8,
+        "view_all_url": "/collections/shoes"
+      }
+    },
+    "slippers": {
+      "type": "featured-collection",
+      "blocks": {
+        "men": { "type": "tab", "settings": { "tab_label": "Men", "collection": "sleeper" } },
+        "women": { "type": "tab", "settings": { "tab_label": "Women", "collection": "sleeper" } }
+      },
+      "block_order": ["men", "women"],
+      "settings": {
+        "section_id": "slippers",
+        "title": "Slippers",
+        "description": "Soft slippers for laid-back daily wear.",
+        "products_count": 8,
+        "view_all_url": "/collections/sleeper"
+      }
+    },
+    "crocs": {
+      "type": "featured-collection",
+      "blocks": {
+        "men": { "type": "tab", "settings": { "tab_label": "Men", "collection": "crocs-mirror-original-men-and-women-and-kids" } },
+        "women": { "type": "tab", "settings": { "tab_label": "Women", "collection": "crocs-mirror-original-men-and-women-and-kids" } },
+        "kids": { "type": "tab", "settings": { "tab_label": "Kids", "collection": "crocs-mirror-original-men-and-women-and-kids" } }
+      },
+      "block_order": ["men", "women", "kids"],
+      "settings": {
+        "section_id": "crocs",
+        "title": "Crocs",
+        "description": "Classic Crocs picks for all-day ease.",
+        "products_count": 8,
+        "view_all_url": "/collections/crocs-mirror-original-men-and-women-and-kids"
+      }
+    },
+    "shop_by_brand": {
+      "type": "shop-by-brand",
+      "blocks": {
+        "b1": { "type": "brand", "settings": { "name": "NIKE", "url": "/collections/sneakers" } },
+        "b2": { "type": "brand", "settings": { "name": "ADIDAS", "url": "/collections/sneakers" } },
+        "b3": { "type": "brand", "settings": { "name": "PUMA", "url": "/collections/sneakers" } },
+        "b4": { "type": "brand", "settings": { "name": "SKECHERS", "url": "/collections/skecher-man" } },
+        "b5": { "type": "brand", "settings": { "name": "CROCS", "url": "/collections/crocs-mirror-original-men-and-women-and-kids" } },
+        "b6": { "type": "brand", "settings": { "name": "HUGO BOSS", "url": "/collections/man" } },
+        "b7": { "type": "brand", "settings": { "name": "ZARA", "url": "/collections/zara-pull-bear" } },
+        "b8": { "type": "brand", "settings": { "name": "PULL & BEAR", "url": "/collections/zara-pull-bear" } },
+        "b9": { "type": "brand", "settings": { "name": "NEW BALANCE", "url": "/collections/sneakers" } },
+        "b10": { "type": "brand", "settings": { "name": "LOUIS VUITTON", "url": "/collections/bags" } },
+        "b11": { "type": "brand", "settings": { "name": "DIOR", "url": "/collections/bags" } },
+        "b12": { "type": "brand", "settings": { "name": "GUCCI", "url": "/collections/bags" } }
+      },
+      "block_order": ["b1","b2","b3","b4","b5","b6","b7","b8","b9","b10","b11","b12"],
+      "settings": { "title": "SHOP BY BRAND" }
+    },
+    "collections_grid": {
+      "type": "collections-grid",
+      "blocks": {
+        "col_1": { "type": "collection_item", "settings": { "title": "Men Collection", "url": "/collections/man" } },
+        "col_2": { "type": "collection_item", "settings": { "title": "Women Collection", "url": "/collections/woman" } },
+        "col_3": { "type": "collection_item", "settings": { "title": "Kids Collection", "url": "/collections/kids" } }
+      },
+      "block_order": ["col_1", "col_2", "col_3"],
+      "settings": {
+        "title": "Shop Collections",
+        "view_all_url": "/collections"
+      }
+    }
+  },
+  "order": ["hero", "info_ticker", "categories", "new_arrivals", "best_sellers", "deals", "shoes", "slippers", "crocs", "shop_by_brand", "collections_grid"]
+}

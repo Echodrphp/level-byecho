@@ -1,0 +1,41 @@
+<section class="featured-collection" data-testid="section-hot-deals">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header__text">
+        <h2 class="section-header__title">{{ section.settings.title }}</h2>
+        {% if section.settings.description != blank %}
+          <p class="section-header__desc">{{ section.settings.description }}</p>
+        {% endif %}
+      </div>
+      {% if section.settings.view_all_url != blank %}
+        <a href="{{ section.settings.view_all_url }}" class="section-header__link">View All</a>
+      {% endif %}
+    </div>
+
+    <div class="product-grid product-grid--slider" data-product-slider>
+      {% if section.settings.collection != blank and section.settings.collection.products.size > 0 %}
+        {% for product in section.settings.collection.products limit: section.settings.products_count %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+      {% else %}
+        {% for product in collections.all.products limit: section.settings.products_count %}
+          {% render 'product-card', product: product %}
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Page - Hot Deals",
+  "class": "product-page-deals-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Hot Deals" },
+    { "type": "text", "id": "description", "label": "Description", "default": "Don't miss these limited-time offers." },
+    { "type": "collection", "id": "collection", "label": "Deals Collection" },
+    { "type": "range", "id": "products_count", "label": "Products to Show", "min": 4, "max": 12, "step": 1, "default": 8 },
+    { "type": "url", "id": "view_all_url", "label": "View All URL" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,64 @@
+<section class="shop-by-brand" data-testid="brand-strip">
+  <div class="container">
+    <h2 class="shop-by-brand__title">{{ section.settings.title }}</h2>
+  </div>
+  <div class="shop-by-brand__track-wrap">
+    <div class="shop-by-brand__track" data-brand-track>
+      {% for i in (1..2) %}
+        <div class="shop-by-brand__group" aria-hidden="{% if i == 2 %}true{% else %}false{% endif %}">
+          {% for block in section.blocks %}
+            <a href="{{ block.settings.url }}" class="shop-by-brand__item" {{ block.shopify_attributes }} title="{{ block.settings.name }}">
+              {% if block.settings.image != blank %}
+                <img src="{{ block.settings.image | image_url: width: 160 }}" alt="{{ block.settings.name }}" loading="lazy">
+              {% else %}
+                <span class="shop-by-brand__name">{{ block.settings.name }}</span>
+              {% endif %}
+            </a>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop by Brand",
+  "class": "shop-by-brand-section",
+  "max_blocks": 20,
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "SHOP BY BRAND" },
+    { "type": "range", "id": "speed", "label": "Speed (seconds)", "min": 10, "max": 60, "step": 5, "default": 30 }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Brand Name", "default": "NIKE" },
+        { "type": "image_picker", "id": "image", "label": "Brand Logo" },
+        { "type": "url", "id": "url", "label": "Collection URL" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop by Brand",
+      "blocks": [
+        { "type": "brand", "settings": { "name": "NIKE", "url": "/collections/sneakers" } },
+        { "type": "brand", "settings": { "name": "ADIDAS", "url": "/collections/sneakers" } },
+        { "type": "brand", "settings": { "name": "PUMA", "url": "/collections/sneakers" } },
+        { "type": "brand", "settings": { "name": "SKECHERS", "url": "/collections/skecher-man" } },
+        { "type": "brand", "settings": { "name": "CROCS", "url": "/collections/crocs-mirror-original-men-and-women-and-kids" } },
+        { "type": "brand", "settings": { "name": "HUGO BOSS", "url": "/collections/man" } },
+        { "type": "brand", "settings": { "name": "ZARA", "url": "/collections/zara-pull-bear" } },
+        { "type": "brand", "settings": { "name": "PULL & BEAR", "url": "/collections/zara-pull-bear" } },
+        { "type": "brand", "settings": { "name": "NEW BALANCE", "url": "/collections/sneakers" } },
+        { "type": "brand", "settings": { "name": "LOUIS VUITTON", "url": "/collections/bags" } },
+        { "type": "brand", "settings": { "name": "DIOR", "url": "/collections/bags" } },
+        { "type": "brand", "settings": { "name": "GUCCI", "url": "/collections/bags" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

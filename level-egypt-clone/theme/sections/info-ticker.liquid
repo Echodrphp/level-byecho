@@ -1,0 +1,46 @@
+<section class="info-ticker">
+  <div class="info-ticker__track">
+    {% for i in (1..2) %}
+      <div class="info-ticker__group" aria-hidden="{% if i == 2 %}true{% else %}false{% endif %}">
+        {% for block in section.blocks %}
+          <div class="info-ticker__item" {{ block.shopify_attributes }}>
+            {% if block.settings.icon != blank %}
+              <span class="info-ticker__icon">{{ block.settings.icon }}</span>
+            {% endif %}
+            <span class="info-ticker__text">{{ block.settings.text }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Info Ticker",
+  "class": "info-ticker-section",
+  "max_blocks": 10,
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Text", "default": "Free Shipping Anywhere in Egypt" },
+        { "type": "text", "id": "icon", "label": "Emoji / Icon", "default": "✦" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Info Ticker",
+      "blocks": [
+        { "type": "message", "settings": { "text": "International Brands", "icon": "★" } },
+        { "type": "message", "settings": { "text": "Free Shipping Anywhere in Egypt", "icon": "✦" } },
+        { "type": "message", "settings": { "text": "Delivered Within 3-5 Days", "icon": "⚡" } },
+        { "type": "message", "settings": { "text": "Cash on Delivery", "icon": "💰" } },
+        { "type": "message", "settings": { "text": "Authentic Products", "icon": "✓" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

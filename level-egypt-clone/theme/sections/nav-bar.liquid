@@ -1,0 +1,39 @@
+<nav class="nav-bar md-show" data-nav>
+  <div class="nav-bar__inner container">
+    {% for link in section.settings.menu.links %}
+      <div class="nav-bar__item" data-nav-item>
+        <a href="{{ link.url }}" class="nav-bar__link {% if link.title == 'New Arrivals' %}nav-bar__link--accent{% endif %}">
+          {% if link.title == 'New Arrivals' %}
+            <span class="nav-bar__pulse"></span>
+          {% endif %}
+          {{ link.title }}
+          {% if link.links.size > 0 %}
+            {% render 'icon-chevron-down', size: 12 %}
+          {% endif %}
+        </a>
+        {% if link.links.size > 0 %}
+          <div class="nav-bar__dropdown">
+            {% for child in link.links %}
+              <a href="{{ child.url }}" class="nav-bar__dropdown-link">{{ child.title }}</a>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+</nav>
+
+{% schema %}
+{
+  "name": "Navigation Bar",
+  "class": "nav-bar-section",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

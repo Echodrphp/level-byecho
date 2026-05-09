@@ -1,0 +1,75 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="/">
+          {% if settings.logo != blank %}
+            <img src="{{ settings.logo | image_url: width: 200 }}" alt="{{ shop.name }}" class="footer__logo">
+          {% else %}
+            <img src="{{ 'logo.png' | asset_url }}" alt="{{ shop.name }}" class="footer__logo">
+          {% endif %}
+        </a>
+        <p class="footer__desc">{{ section.settings.description }}</p>
+        <div class="footer__socials">
+          {% if settings.social_facebook != blank %}
+            <a href="{{ settings.social_facebook }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">{% render 'icon-facebook' %}</a>
+          {% endif %}
+          {% if settings.social_instagram != blank %}
+            <a href="{{ settings.social_instagram }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">{% render 'icon-instagram' %}</a>
+          {% endif %}
+          {% if settings.social_tiktok != blank %}
+            <a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener noreferrer" aria-label="TikTok">{% render 'icon-tiktok' %}</a>
+          {% endif %}
+          {% if settings.social_whatsapp != blank %}
+            <a href="{{ settings.social_whatsapp }}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">{% render 'icon-whatsapp' %}</a>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="footer__links">
+        <h3 class="footer__heading">Shop</h3>
+        <ul>
+          {% for link in section.settings.menu_shop.links %}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="footer__links">
+        <h3 class="footer__heading">Customer Service</h3>
+        <ul>
+          {% for link in section.settings.menu_support.links %}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="footer__links">
+        <h3 class="footer__heading">My Account</h3>
+        <ul>
+          {% for link in section.settings.menu_account.links %}
+            <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copyright">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</p>
+      <p class="footer__credit">Developed by <a href="https://wa.me/201000670867" target="_blank" rel="noopener noreferrer">Echo</a></p>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "footer-section",
+  "settings": [
+    { "type": "textarea", "id": "description", "label": "Brand Description", "default": "Premium fashion & footwear — delivered across Egypt." },
+    { "type": "link_list", "id": "menu_shop", "label": "Shop Menu", "default": "footer" },
+    { "type": "link_list", "id": "menu_support", "label": "Support Menu" },
+    { "type": "link_list", "id": "menu_account", "label": "Account Menu" }
+  ]
+}
+{% endschema %}

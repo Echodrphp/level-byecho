@@ -1,0 +1,62 @@
+<section class="cart-page">
+  <div class="container">
+    <h1 class="cart-page__title">Shopping Cart</h1>
+
+    {% if cart.item_count > 0 %}
+      <div class="cart-page__grid">
+        <div class="cart-page__items">
+          {% for item in cart.items %}
+            <div class="cart-page__item" data-cart-item="{{ item.key }}">
+              <div class="cart-page__item-image">
+                <a href="{{ item.url }}">
+                  <img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.title }}">
+                </a>
+              </div>
+              <div class="cart-page__item-info">
+                <a href="{{ item.url }}" class="cart-page__item-title">{{ item.product.title }}</a>
+                {% unless item.variant.title == 'Default Title' %}
+                  <p class="cart-page__item-variant">{{ item.variant.title }}</p>
+                {% endunless %}
+                <p class="cart-page__item-price">{{ item.price | money }}</p>
+                <div class="cart-page__item-qty">
+                  <button class="cart-page__qty-btn" data-qty-change="{{ item.key }}" data-qty-dir="minus">-</button>
+                  <span class="cart-page__qty-value">{{ item.quantity }}</span>
+                  <button class="cart-page__qty-btn" data-qty-change="{{ item.key }}" data-qty-dir="plus">+</button>
+                </div>
+              </div>
+              <div class="cart-page__item-total">
+                <span>{{ item.line_price | money }}</span>
+                <button class="cart-page__item-remove" data-cart-remove="{{ item.key }}" aria-label="Remove">
+                  {% render 'icon-x' %}
+                </button>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="cart-page__summary">
+          <h3 class="cart-page__summary-title">Order Summary</h3>
+          <div class="cart-page__summary-row">
+            <span>Subtotal</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <div class="cart-page__summary-row">
+            <span>Shipping</span>
+            <span>Calculated at checkout</span>
+          </div>
+          <div class="cart-page__summary-row cart-page__summary-row--total">
+            <span>Total</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <a href="/checkout" class="btn btn--primary btn--full">Checkout</a>
+          <a href="/collections/all" class="cart-page__continue">Continue Shopping</a>
+        </div>
+      </div>
+    {% else %}
+      <div class="cart-page__empty">
+        <p>Your cart is empty</p>
+        <a href="/collections/all" class="btn btn--primary">Start Shopping</a>
+      </div>
+    {% endif %}
+  </div>
+</section>

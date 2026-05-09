@@ -1,0 +1,24 @@
+{
+  "general": {
+    "add_to_cart": "Add to Cart",
+    "sold_out": "Sold Out",
+    "view_all": "View All",
+    "search": "Search",
+    "close": "Close"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to Cart",
+      "sold_out": "Sold Out",
+      "quantity": "Quantity",
+      "description": "Description"
+    }
+  },
+  "cart": {
+    "title": "Shopping Cart",
+    "empty": "Your cart is empty",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout",
+    "continue_shopping": "Continue Shopping"
+  }
+}

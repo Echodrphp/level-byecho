@@ -1,0 +1,29 @@
+<nav class="bottom-nav md-hidden" data-testid="nav-bottom">
+  <a href="/" class="bottom-nav__item {% if template.name == 'index' %}is-active{% endif %}" data-testid="btn-bottom-nav-home">
+    {% render 'icon-home' %}
+    <span>Home</span>
+  </a>
+  <a href="/collections" class="bottom-nav__item {% if template.name == 'list-collections' %}is-active{% endif %}" data-testid="btn-bottom-nav-categories">
+    {% render 'icon-grid' %}
+    <span>Categories</span>
+  </a>
+  <a href="/collections/all" class="bottom-nav__item" data-testid="btn-bottom-nav-brands">
+    {% render 'icon-tag' %}
+    <span>Brands</span>
+  </a>
+  <a href="/cart" class="bottom-nav__item {% if template.name == 'cart' %}is-active{% endif %}" data-testid="btn-bottom-nav-cart">
+    {% render 'icon-cart' %}
+    <span>Cart</span>
+  </a>
+  <a href="/account" class="bottom-nav__item {% if template.name == 'customers/account' %}is-active{% endif %}" data-testid="btn-bottom-nav-account">
+    {% render 'icon-user' %}
+    <span>Account</span>
+  </a>
+</nav>
+
+{% schema %}
+{
+  "name": "Mobile Bottom Nav",
+  "class": "bottom-nav-section"
+}
+{% endschema %}

@@ -1,0 +1,54 @@
+<section class="brand-marquee" data-testid="brand-strip">
+  <div class="brand-marquee__track">
+    {% comment %} Render blocks twice for seamless loop {% endcomment %}
+    {% for i in (1..2) %}
+      <div class="brand-marquee__group" aria-hidden="{% if i == 2 %}true{% else %}false{% endif %}">
+        {% for block in section.blocks %}
+          <div class="brand-marquee__item" {{ block.shopify_attributes }}>
+            {% if block.settings.image != blank %}
+              <img src="{{ block.settings.image | image_url: width: 160 }}" alt="{{ block.settings.name }}" loading="lazy">
+            {% else %}
+              <span class="brand-marquee__text">{{ block.settings.name }}</span>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Brand Marquee",
+  "class": "brand-marquee-section",
+  "max_blocks": 20,
+  "settings": [
+    { "type": "range", "id": "speed", "label": "Scroll Speed (seconds)", "min": 10, "max": 60, "step": 5, "default": 30 }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Brand",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Brand Name", "default": "NIKE" },
+        { "type": "image_picker", "id": "image", "label": "Brand Logo (optional)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brand Marquee",
+      "blocks": [
+        { "type": "brand", "settings": { "name": "NIKE" } },
+        { "type": "brand", "settings": { "name": "ADIDAS" } },
+        { "type": "brand", "settings": { "name": "PUMA" } },
+        { "type": "brand", "settings": { "name": "SKECHERS" } },
+        { "type": "brand", "settings": { "name": "CROCS" } },
+        { "type": "brand", "settings": { "name": "HUGO BOSS" } },
+        { "type": "brand", "settings": { "name": "ZARA" } },
+        { "type": "brand", "settings": { "name": "PULL & BEAR" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

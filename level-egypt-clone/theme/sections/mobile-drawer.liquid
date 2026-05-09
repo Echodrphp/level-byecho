@@ -1,0 +1,90 @@
+<div class="drawer-backdrop" data-testid="drawer-backdrop" data-drawer-backdrop></div>
+<div class="drawer-menu" data-testid="drawer-menu" data-drawer>
+  <div class="drawer-menu__header">
+    {% if settings.logo != blank %}
+      <img src="{{ settings.logo | image_url: width: 200 }}" alt="{{ shop.name }}" class="drawer-menu__logo">
+    {% else %}
+      <img src="{{ 'logo.png' | asset_url }}" alt="{{ shop.name }}" class="drawer-menu__logo">
+    {% endif %}
+    <button class="drawer-menu__close" data-testid="btn-drawer-close" data-drawer-close aria-label="Close">
+      {% render 'icon-x' %}
+    </button>
+  </div>
+
+  <div class="drawer-menu__body">
+    <a href="/" class="drawer-menu__home-link" data-drawer-close>Home</a>
+    {% for link in section.settings.menu.links %}
+      <div class="drawer-menu__item {% if link.links.size > 0 %}has-children{% endif %}">
+        {% if link.links.size > 0 %}
+          <button class="drawer-menu__btn" data-drawer-accordion>
+            <span>
+              {% assign lbl = link.title | downcase %}
+              {% case lbl %}
+                {% when 'men' or 'man' %}<span class="drawer-menu__item-icon">{% render 'icon-user' %}</span>
+                {% when 'women' or 'woman' %}<span class="drawer-menu__item-icon">{% render 'icon-user' %}</span>
+                {% when 'kids' %}<span class="drawer-menu__item-icon">{% render 'icon-user' %}</span>
+                {% when 'bags' or 'bags woman' %}<span class="drawer-menu__item-icon">{% render 'icon-tag' %}</span>
+                {% when 'crocs' %}<span class="drawer-menu__item-icon">{% render 'icon-tag' %}</span>
+                {% when 'new arrivals' %}<span class="drawer-menu__item-icon"><span style="width:10px;height:10px;border-radius:50%;background:#c79545;display:inline-block;animation:pulse 1.4s ease-in-out infinite;"></span></span>
+              {% endcase %}
+              {{ link.title }}
+            </span>
+            {% render 'icon-chevron-down', size: 16 %}
+          </button>
+          <div class="drawer-menu__submenu">
+            {% for child in link.links %}
+              <a href="{{ child.url }}" class="drawer-menu__sublink">
+                <span class="drawer-menu__dot"></span>
+                {{ child.title }}
+              </a>
+            {% endfor %}
+          </div>
+        {% else %}
+          <a href="{{ link.url }}" class="drawer-menu__btn">
+            <span>
+              {% assign lbl = link.title | downcase %}
+              {% case lbl %}
+                {% when 'men' or 'man' %}<span class="drawer-menu__item-icon">{% render 'icon-user' %}</span>
+                {% when 'women' or 'woman' %}<span class="drawer-menu__item-icon">{% render 'icon-user' %}</span>
+                {% when 'kids' %}<span class="drawer-menu__item-icon">{% render 'icon-user' %}</span>
+                {% when 'bags' or 'bags woman' %}<span class="drawer-menu__item-icon">{% render 'icon-tag' %}</span>
+                {% when 'crocs' %}<span class="drawer-menu__item-icon">{% render 'icon-tag' %}</span>
+              {% endcase %}
+              {{ link.title }}
+            </span>
+          </a>
+        {% endif %}
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="drawer-menu__footer">
+    <div class="drawer-menu__socials-group">
+      <p class="drawer-menu__socials-label">Follow Us</p>
+      <div class="drawer-menu__socials">
+        {% if settings.social_facebook != blank %}<a href="{{ settings.social_facebook }}" target="_blank">{% render 'icon-facebook' %}</a>{% endif %}
+        {% if settings.social_instagram != blank %}<a href="{{ settings.social_instagram }}" target="_blank">{% render 'icon-instagram' %}</a>{% endif %}
+        {% if settings.social_tiktok != blank %}<a href="{{ settings.social_tiktok }}" target="_blank">{% render 'icon-tiktok' %}</a>{% endif %}
+      </div>
+    </div>
+    {% if settings.social_whatsapp != blank %}
+      <div class="drawer-menu__socials-divider"></div>
+      <div class="drawer-menu__socials-group">
+        <p class="drawer-menu__socials-label">Connect Us</p>
+        <div class="drawer-menu__socials">
+          <a href="{{ settings.social_whatsapp }}" target="_blank">{% render 'icon-whatsapp' %}</a>
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Mobile Drawer",
+  "class": "mobile-drawer-section",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Drawer Menu", "default": "main-menu" }
+  ]
+}
+{% endschema %}

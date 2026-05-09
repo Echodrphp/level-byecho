@@ -1,0 +1,45 @@
+<header class="header" data-header>
+  <div class="header__inner">
+    <div class="header__left">
+      <button class="header__menu-btn md-hidden" data-drawer-open aria-label="Menu">
+        {% render 'icon-menu' %}
+      </button>
+      <button class="header__search-btn md-show" aria-label="Search">
+        {% render 'icon-search' %}
+      </button>
+    </div>
+
+    <div class="header__center">
+      <a href="/" class="header__logo-link">
+        {% if settings.logo != blank %}
+          <img src="{{ settings.logo | image_url: width: 200 }}" alt="{{ shop.name }}" class="header__logo" style="height: {{ settings.logo_height }}px;">
+        {% else %}
+          <img src="{{ 'logo.png' | asset_url }}" alt="{{ shop.name }}" class="header__logo" style="height: {{ settings.logo_height }}px;">
+        {% endif %}
+      </a>
+    </div>
+
+    <div class="header__right">
+      <button class="header__search-btn-mobile md-hidden" aria-label="Search">
+        {% render 'icon-search' %}
+      </button>
+      <a href="/account" class="header__icon md-show" aria-label="Account">
+        {% render 'icon-user' %}
+      </a>
+      <a href="/collections/wishlist" class="header__icon sm-show" aria-label="Wishlist">
+        {% render 'icon-heart' %}
+      </a>
+      <a href="/cart" class="header__icon header__cart" aria-label="Cart">
+        {% render 'icon-cart' %}
+        <span class="header__cart-count" data-cart-count>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "header-section"
+}
+{% endschema %}

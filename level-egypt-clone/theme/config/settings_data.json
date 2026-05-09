@@ -1,0 +1,22 @@
+{
+  "current": {
+    "color_primary": "#4a3d2b",
+    "color_background": "#eeeeea",
+    "color_header_bg": "#ffffff",
+    "color_footer_bg": "#1e1208",
+    "color_footer_text": "#fff8ec",
+    "color_accent": "#4a3d2b",
+    "color_text": "#2a1f17",
+    "color_sale": "#a83a32",
+    "logo_height": 48,
+    "announcement_enabled": true,
+    "announcement_text_1": "Fresh Sales EveryDay",
+    "announcement_text_2": "Enjoy our new collection",
+    "announcement_bg": "#1e1208",
+    "announcement_text_color": "#e8d5b7",
+    "social_facebook": "https://facebook.com/levelegypt",
+    "social_instagram": "https://instagram.com/levelegypt",
+    "social_tiktok": "https://tiktok.com/@levelegypt",
+    "social_whatsapp": "https://wa.me/201000000000"
+  }
+}

@@ -1,0 +1,60 @@
+<section class="collections-grid" data-testid="section-collections-grid">
+  <div class="container">
+    <div class="section-header section-header--row">
+      <h2 class="section-header__title">{{ section.settings.title }}</h2>
+      {% if section.settings.view_all_url != blank %}
+        <a href="{{ section.settings.view_all_url }}" class="section-header__link">View All</a>
+      {% endif %}
+    </div>
+
+    <div class="collections-grid__grid">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.url }}" class="collections-grid__item" {{ block.shopify_attributes }}>
+          <div class="collections-grid__image">
+            {% if block.settings.image != blank %}
+              <img src="{{ block.settings.image | image_url: width: 600 }}" alt="{{ block.settings.title }}" loading="lazy">
+            {% else %}
+              <div class="collections-grid__placeholder"></div>
+            {% endif %}
+          </div>
+          <div class="collections-grid__overlay">
+            <h3 class="collections-grid__label">{{ block.settings.title }}</h3>
+          </div>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections Grid",
+  "class": "collections-grid-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Shop Collections" },
+    { "type": "url", "id": "view_all_url", "label": "View All URL" }
+  ],
+  "blocks": [
+    {
+      "type": "collection_item",
+      "name": "Collection",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Collection" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collections Grid",
+      "blocks": [
+        { "type": "collection_item" },
+        { "type": "collection_item" },
+        { "type": "collection_item" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,98 @@
+<section class="deals" data-testid="section-deals">
+  <div class="container">
+    <div class="deals__inner">
+      <div class="deals__header">
+        <div class="deals__title-wrap">
+          <p class="deals__eyebrow">{{ section.settings.eyebrow }}</p>
+          <h2 class="deals__title">{{ section.settings.title }}</h2>
+          {% if section.settings.description != blank %}
+            <p class="deals__desc">{{ section.settings.description }}</p>
+          {% endif %}
+        </div>
+
+        {% if section.settings.show_countdown %}
+          <div class="deals__countdown" data-countdown data-end="{{ section.settings.countdown_end }}">
+            <div class="deals__count-unit">
+              <span class="deals__count-num" data-count-days>00</span>
+              <span class="deals__count-label">Hrs</span>
+            </div>
+            <div class="deals__count-sep">:</div>
+            <div class="deals__count-unit">
+              <span class="deals__count-num" data-count-mins>00</span>
+              <span class="deals__count-label">Min</span>
+            </div>
+            <div class="deals__count-sep">:</div>
+            <div class="deals__count-unit">
+              <span class="deals__count-num" data-count-secs>00</span>
+              <span class="deals__count-label">Sec</span>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+
+    <div class="deals__track" data-deals-slider>
+      {% if section.settings.collection != blank and section.settings.collection.products.size > 0 %}
+        {% for product in section.settings.collection.products limit: section.settings.products_count %}
+          <div class="deals__card" data-testid="card-deal-{{ product.id }}">
+            <a href="{{ product.url }}" class="deals__card-link">
+              <div class="deals__card-image">
+                {% if product.featured_image != blank %}
+                  <img src="{{ product.featured_image | image_url: width: 400 }}" alt="{{ product.title }}" loading="lazy">
+                {% endif %}
+                {% if product.compare_at_price > product.price %}
+                  <span class="deals__badge">
+                    -{{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}%
+                  </span>
+                {% endif %}
+              </div>
+              <div class="deals__card-info">
+                <p class="deals__card-vendor">{{ product.vendor }}</p>
+                <h3 class="deals__card-title">{{ product.title }}</h3>
+                <div class="deals__card-price">
+                  <span class="deals__price-current">{{ product.price | money }}</span>
+                  {% if product.compare_at_price > product.price %}
+                    <span class="deals__price-compare">{{ product.compare_at_price | money }}</span>
+                  {% endif %}
+                </div>
+              </div>
+            </a>
+            <button class="deals__add-btn" data-testid="btn-add-deal-{{ forloop.index }}" data-product-id="{{ product.variants.first.id }}">
+              Add to Cart
+            </button>
+          </div>
+        {% endfor %}
+      {% else %}
+        {% for i in (1..6) %}
+          <div class="deals__card deals__card--placeholder">
+            <div class="deals__card-image"><div class="product-card__placeholder"></div></div>
+            <div class="deals__card-info">
+              <p class="deals__card-vendor">Brand</p>
+              <h3 class="deals__card-title">Coming Soon</h3>
+              <div class="deals__card-price"><span class="deals__price-current">EGP 0.00</span></div>
+            </div>
+          </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+    </div><!-- end deals__inner -->
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Deals",
+  "class": "deals-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "LIMITED TIME" },
+    { "type": "text", "id": "title", "label": "Title", "default": "Today's Deals" },
+    { "type": "text", "id": "description", "label": "Description", "default": "Grab them before they're gone." },
+    { "type": "checkbox", "id": "show_countdown", "label": "Show Countdown Timer", "default": true },
+    { "type": "text", "id": "countdown_end", "label": "Countdown End (YYYY-MM-DDTHH:MM:SS)", "default": "2026-12-31T23:59:59" },
+    { "type": "collection", "id": "collection", "label": "Deals Collection" },
+    { "type": "range", "id": "products_count", "label": "Products to Show", "min": 4, "max": 16, "step": 1, "default": 8 }
+  ],
+  "presets": [
+    { "name": "Deals" }
+  ]
+}
+{% endschema %}

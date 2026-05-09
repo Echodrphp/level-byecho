@@ -1,0 +1,28 @@
+{% if settings.announcement_enabled %}
+<div class="announcement-bar" data-announcement data-text-1="{{ settings.announcement_text_1 }}" data-text-2="{{ settings.announcement_text_2 }}">
+  <div class="announcement-bar__left">
+    {% if settings.social_whatsapp != blank %}
+      <a href="{{ settings.social_whatsapp }}" target="_blank" rel="noreferrer" aria-label="WhatsApp" class="announcement-bar__whatsapp">
+        {% render 'icon-whatsapp' %}
+      </a>
+    {% endif %}
+  </div>
+  <div class="announcement-bar__center">
+    <span class="announcement-bar__message" data-announcement-text>{{ settings.announcement_text_1 }}</span>
+  </div>
+  <div class="announcement-bar__right">
+    <button class="announcement-bar__lang-btn" data-lang-toggle>
+      {% render 'icon-globe', size: 12 %}
+      <span>EN</span>
+      {% render 'icon-chevron-down', size: 10 %}
+    </button>
+  </div>
+</div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Announcement Bar",
+  "class": "announcement-bar-section"
+}
+{% endschema %}

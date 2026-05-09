@@ -1,0 +1,46 @@
+<section class="categories" data-testid="section-product-categories">
+  <div class="container">
+    <div class="categories__grid">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.url }}" class="categories__item" {{ block.shopify_attributes }}>
+          <div class="categories__image-wrap">
+            {% if block.settings.image != blank %}
+              <img src="{{ block.settings.image | image_url: width: 200 }}" alt="{{ block.settings.title }}" loading="lazy">
+            {% else %}
+              <div class="categories__placeholder"></div>
+            {% endif %}
+          </div>
+          <span class="categories__label">{{ block.settings.title }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Page - Categories",
+  "class": "product-page-categories-section",
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Category Image" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Men" },
+        { "type": "url", "id": "url", "label": "Link" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "category", "settings": { "title": "Men" } },
+      { "type": "category", "settings": { "title": "Women" } },
+      { "type": "category", "settings": { "title": "Kids" } },
+      { "type": "category", "settings": { "title": "Bags" } },
+      { "type": "category", "settings": { "title": "Crocs" } }
+    ]
+  }
+}
+{% endschema %}

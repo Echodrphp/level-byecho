@@ -1,0 +1,149 @@
+<section class="product-page">
+  <div class="container">
+    <div class="product-page__grid">
+      <!-- Product Images -->
+      <div class="product-page__gallery">
+        <div class="product-page__main-image" data-product-main-image>
+          {% if product.featured_image != blank %}
+            <img src="{{ product.featured_image | image_url: width: 800 }}" alt="{{ product.title }}" id="product-main-img">
+          {% endif %}
+        </div>
+        <div class="product-page__thumbs">
+          {% for image in product.images %}
+            <button class="product-page__thumb {% if forloop.first %}is-active{% endif %}" data-thumb-index="{{ forloop.index0 }}" data-thumb-src="{{ image | image_url: width: 800 }}">
+              <img src="{{ image | image_url: width: 120 }}" alt="{{ product.title }} - {{ forloop.index }}">
+            </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Product Info -->
+      <div class="product-page__info">
+        <div class="product-page__breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          {% if product.collections.size > 0 %}
+            <a href="{{ product.collections.first.url }}">{{ product.collections.first.title }}</a>
+            <span>/</span>
+          {% endif %}
+          <span>{{ product.title }}</span>
+        </div>
+
+        <h1 class="product-page__title">{{ product.title }}</h1>
+        {% if product.vendor != blank %}
+          <p class="product-page__vendor">{{ product.vendor }}</p>
+        {% endif %}
+
+        <div class="product-page__price">
+          <span class="product-page__price-current">{{ product.price | money }}</span>
+          {% if product.compare_at_price > product.price %}
+            <span class="product-page__price-compare">{{ product.compare_at_price | money }}</span>
+            <span class="product-page__price-badge">
+              -{{ product.compare_at_price | minus: product.price | times: 100 | divided_by: product.compare_at_price }}%
+            </span>
+          {% endif %}
+        </div>
+
+        {% form 'product', product, class: 'product-form' %}
+          <!-- Variants (Size, Color, etc.) -->
+          {% unless product.has_only_default_variant %}
+            {% for option in product.options_with_values %}
+              <div class="product-page__option" data-option-index="{{ forloop.index0 }}">
+                <label class="product-page__option-label">
+                  {{ option.name }}:
+                  <span class="product-page__option-value" data-selected-value>{{ option.selected_value }}</span>
+                </label>
+                <div class="product-page__option-values">
+                  {% for value in option.values %}
+                    <button type="button" class="product-page__option-btn {% if option.selected_value == value %}is-active{% endif %}" data-option-value="{{ value }}" data-option-position="{{ forloop.parentloop.index0 }}">
+                      {{ value }}
+                    </button>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endfor %}
+          {% endunless %}
+
+          <select name="id" class="product-page__variant-select visually-hidden" data-variant-select>
+            {% for variant in product.variants %}
+              <option value="{{ variant.id }}" data-variant-options="{{ variant.options | join: ',' }}" {% if variant == product.selected_or_first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                {{ variant.title }} - {{ variant.price | money }}
+              </option>
+            {% endfor %}
+          </select>
+
+          <!-- Quantity -->
+          <div class="product-page__quantity">
+            <label class="product-page__option-label">Quantity</label>
+            <div class="product-page__qty-wrap">
+              <button type="button" class="product-page__qty-btn" data-qty-minus>−</button>
+              <input type="number" name="quantity" value="1" min="1" class="product-page__qty-input" data-qty-input>
+              <button type="button" class="product-page__qty-btn" data-qty-plus>+</button>
+            </div>
+          </div>
+
+          <!-- Add to Cart + Buy Now -->
+          <div class="product-page__actions">
+            <button type="submit" name="add" class="btn btn--primary btn--full product-page__add-btn" {% unless product.available %}disabled{% endunless %}>
+              {% if product.available %}
+                Add to Cart
+              {% else %}
+                Sold Out
+              {% endif %}
+            </button>
+          </div>
+        {% endform %}
+
+        <!-- Description -->
+        {% if product.description != blank %}
+          <div class="product-page__description">
+            <h3 class="product-page__desc-title">Description</h3>
+            <div class="product-page__desc-content rte">
+              {{ product.description }}
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% comment %} =========== SECTIONS UNDER PRODUCT =========== {% endcomment %}
+
+{% comment %} Hot Deals {% endcomment %}
+{% section 'product-page-deals' %}
+
+{% comment %} Categories {% endcomment %}
+{% section 'product-page-categories' %}
+
+{% comment %} Recommended / Related Products {% endcomment %}
+<section class="featured-collection" data-testid="section-recommended">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header__text">
+        <h2 class="section-header__title">You may also like</h2>
+        <p class="section-header__desc">Recommended products picked just for you.</p>
+      </div>
+      <a href="/collections/all" class="section-header__link">View All</a>
+    </div>
+
+    <div class="product-grid product-grid--slider" data-product-slider>
+      {% assign related = product.collections.first.products | where: 'available', true %}
+      {% if related.size > 1 %}
+        {% assign shown = 0 %}
+        {% for related_product in related %}
+          {% if related_product.id != product.id and shown < 8 %}
+            {% render 'product-card', product: related_product %}
+            {% assign shown = shown | plus: 1 %}
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        {% for related_product in collections.all.products limit: 8 %}
+          {% if related_product.id != product.id %}
+            {% render 'product-card', product: related_product %}
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>

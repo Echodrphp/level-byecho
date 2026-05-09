@@ -1,0 +1,104 @@
+<section class="featured-collection" data-testid="section-{{ section.settings.section_id }}" id="section-{{ section.id }}">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-header__text">
+        <h2 class="section-header__title">{{ section.settings.title }}</h2>
+        {% if section.settings.description != blank %}
+          <p class="section-header__desc">{{ section.settings.description }}</p>
+        {% endif %}
+      </div>
+
+      {% if section.blocks.size > 1 %}
+        <div class="section-tabs" data-section-tabs>
+          {% for block in section.blocks %}
+            <button
+              class="section-tabs__tab {% if forloop.first %}is-active{% endif %}"
+              data-tab-target="tab-{{ section.id }}-{{ forloop.index }}"
+              {{ block.shopify_attributes }}
+            >
+              {{ block.settings.tab_label }}
+            </button>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+
+    {% if section.blocks.size > 1 %}
+      {% for block in section.blocks %}
+        <div
+          class="product-grid product-grid--slider section-tabs__panel {% if forloop.first %}is-active{% endif %}"
+          data-tab-panel="tab-{{ section.id }}-{{ forloop.index }}"
+          data-product-slider
+        >
+          {% if block.settings.collection != blank %}
+            {% for product in block.settings.collection.products limit: section.settings.products_count %}
+              {% render 'product-card', product: product %}
+            {% endfor %}
+          {% else %}
+            {% for i in (1..4) %}
+              {% render 'product-card-placeholder' %}
+            {% endfor %}
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="product-grid product-grid--slider" data-product-slider>
+        {% if section.settings.collection != blank %}
+          {% for product in section.settings.collection.products limit: section.settings.products_count %}
+            {% render 'product-card', product: product %}
+          {% endfor %}
+        {% else %}
+          {% for i in (1..8) %}
+            {% render 'product-card-placeholder' %}
+          {% endfor %}
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if section.settings.view_all_url != blank %}
+      <div class="section-footer">
+        <a href="{{ section.settings.view_all_url }}" class="btn btn--primary section-footer__btn">
+          View All {{ section.settings.title }} →
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "class": "featured-collection-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "section_id", "label": "Section ID", "default": "new-arrivals" },
+    { "type": "text", "id": "title", "label": "Title", "default": "New Arrivals" },
+    { "type": "text", "id": "description", "label": "Description", "default": "Fresh picks for quick style updates." },
+    { "type": "header", "content": "Single Collection Mode (no tabs)" },
+    { "type": "paragraph", "content": "Leave tabs empty and fill this to show one collection without tabs." },
+    { "type": "collection", "id": "collection", "label": "Collection (single mode)" },
+    { "type": "range", "id": "products_count", "label": "Products per tab", "min": 4, "max": 16, "step": 1, "default": 8 },
+    { "type": "url", "id": "view_all_url", "label": "View All URL" }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "tab_label", "label": "Tab Label", "default": "Men" },
+        { "type": "collection", "id": "collection", "label": "Tab Collection" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection with Tabs",
+      "blocks": [
+        { "type": "tab", "settings": { "tab_label": "Men" } },
+        { "type": "tab", "settings": { "tab_label": "Women" } },
+        { "type": "tab", "settings": { "tab_label": "Kids" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

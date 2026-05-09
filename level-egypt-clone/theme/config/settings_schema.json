@@ -1,0 +1,55 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Level Egypt",
+    "theme_version": "1.0.0",
+    "theme_author": "Echo",
+    "theme_documentation_url": "https://wa.me/201000670867",
+    "theme_support_url": "https://wa.me/201000670867"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_primary", "label": "Primary Color", "default": "#4a3d2b" },
+      { "type": "color", "id": "color_background", "label": "Background", "default": "#eeeeea" },
+      { "type": "color", "id": "color_header_bg", "label": "Header Background", "default": "#ffffff" },
+      { "type": "color", "id": "color_footer_bg", "label": "Footer Background", "default": "#1e1208" },
+      { "type": "color", "id": "color_footer_text", "label": "Footer Text", "default": "#fff8ec" },
+      { "type": "color", "id": "color_accent", "label": "Accent Color", "default": "#4a3d2b" },
+      { "type": "color", "id": "color_text", "label": "Body Text", "default": "#2a1f17" },
+      { "type": "color", "id": "color_sale", "label": "Sale Badge", "default": "#a83a32" }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      { "type": "paragraph", "content": "Theme uses Montserrat (body) and Bebas Neue (headings) from Google Fonts — matches the original Level Egypt brand." }
+    ]
+  },
+  {
+    "name": "Logo",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo" },
+      { "type": "range", "id": "logo_height", "label": "Logo Height", "min": 20, "max": 80, "step": 2, "default": 48, "unit": "px" }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      { "type": "url", "id": "social_facebook", "label": "Facebook URL" },
+      { "type": "url", "id": "social_instagram", "label": "Instagram URL" },
+      { "type": "url", "id": "social_tiktok", "label": "TikTok URL" },
+      { "type": "url", "id": "social_whatsapp", "label": "WhatsApp URL" }
+    ]
+  },
+  {
+    "name": "Announcement Bar",
+    "settings": [
+      { "type": "checkbox", "id": "announcement_enabled", "label": "Show Announcement Bar", "default": true },
+      { "type": "text", "id": "announcement_text_1", "label": "Text 1", "default": "Fresh Sales EveryDay" },
+      { "type": "text", "id": "announcement_text_2", "label": "Text 2", "default": "Enjoy our new collection" },
+      { "type": "color", "id": "announcement_bg", "label": "Background", "default": "#1e1208" },
+      { "type": "color", "id": "announcement_text_color", "label": "Text Color", "default": "#e8d5b7" }
+    ]
+  }
+]
